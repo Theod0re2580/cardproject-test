@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>카드 목록</title>
+</head>
+<body>
+<h1>전체 카드 목록</h1>
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>카드명</th>
+        <th>카드사</th>
+    </tr>
+    <tr th:each="card : ${cards}">
+        <td th:text="${card.cardId}"></td>
+        <td th:text="${card.cardName}"></td>
+        <td th:text="${card.orgInfo.orgName}"></td>
+    </tr>
+</table>
+
+<h2>추천 카드 TOP 5</h2>
+<table border="1">
+    <tr>
+        <th>카드명</th>
+        <th>카드사</th>
+        <th>추천점수</th>
+    </tr>
+    <tr th:each="r : ${recommendList}">
+        <td th:text="${r.cardName}"></td>
+        <td th:text="${r.orgName}"></td>
+        <td th:text="${r.matchScore}"></td>
+    </tr>
+</table>
+</body>
+</html>

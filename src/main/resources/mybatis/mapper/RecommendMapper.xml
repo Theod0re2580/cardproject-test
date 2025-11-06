@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- ✅ namespace는 Dao 경로와 반드시 동일해야 함 -->
+<mapper namespace="com.jang.cardexample.dao.RecommendQueryDao">
+
+    <select id="findTopRecommendedCards" resultType="com.jang.cardexample.dto.CardDto">
+        SELECT
+        c.card_id AS cardId,
+        c.card_name AS cardName,
+        o.org_name AS orgName,
+        NVL(AVG(r.match_score), 0) AS matchScore
+        FROM CARDS c
+        JOIN ORG_INFO o ON c.org_code = o.org_code
+        LEFT JOIN CARD_RECOMMEND_LOG r ON c.card_id = r.card_id
+        GROUP BY c.card_id, c.card_name, o.org_name
+        ORDER BY AVG(r.match_score) DESC
+        FETCH FIRST #{limit} ROWS ONLY
+    </select>
+
+</mapper>
